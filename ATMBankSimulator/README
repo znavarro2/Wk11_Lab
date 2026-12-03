@@ -1,0 +1,60 @@
+# Campus Bank — ATM Banking Simulator
+
+A desktop ATM Banking Simulator built with JavaFX, multithreading (`javafx.concurrent.Task`), and MySQL via JDBC. Users can log in with a sample account number and PIN, view their current balance, deposit or withdraw funds, and review newest-first transaction history without freezing the UI.
+
+---
+
+## Sample Test Accounts
+
+> **Note:** All accounts below are fictional sample records created for testing only.
+
+| Account Number | Customer Name | Test PIN | Starting Balance |
+| :--- | :--- | :--- | :--- |
+| `1001001001` | Alex Rivera | `1234` | `$500.00` |
+| `2002002002` | Jordan Chen | `5678` | `$150.00` |
+
+---
+
+## Prerequisites & Setup
+
+1. **Software Required**
+   - Java JDK 21+ (configured with JavaFX SDK 21.0.13)
+   - MySQL 8.0+ (with MySQL Connector/J driver JAR added to the project classpath)
+   - Eclipse IDE (or another Java IDE)
+
+2. **Database Setup**
+   - Open MySQL Workbench or your MySQL CLI and execute `database/campus_atm_db.sql` to create the `campus_atm_db` database, `accounts` and `transactions` tables, and sample records.
+   - Update the database username and password in `src/main/java/ca/campusbank/atm/dao/DatabaseConnection.java` to match your local MySQL configuration.
+
+3. **Running the Application in Eclipse**
+   - Add the JavaFX SDK `.jar` files (`javafx-sdk-21.0.13/lib`) and `mysql-connector-j-*.jar` to the project Build Path (`Classpath`).
+   - Open **Run > Run Configurations... > Arguments > VM arguments** for `MainApp` and add:
+     ```text
+     --module-path "PATH_TO\javafx-sdk-21.0.13\lib" --add-modules javafx.controls,javafx.graphics,javafx.base
+     ```
+   - Run `ca.campusbank.atm.main.MainApp`.
+
+---
+
+## Project Structure
+
+```text
+ATM-Banking-Simulator/
+├── database/
+│   └── campus_atm_db.sql
+├── src/java/ca/campusbank/atm/main
+│   ├── MainApp.java
+│   ├── controller/
+│   │   ├── LoginController.java
+│   │   └── DashboardController.java
+│   ├── dao/
+│   │   ├── AccountDao.java
+│   │   ├── DatabaseConnection.java
+│   │   └── TransactionDao.java
+│   ├── model/
+│   │   ├── Account.java
+│   │   └── BankTransaction.java
+│   └── service/
+│       ├── AtmService.java
+│       └── PinHasher.java
+└── README.md
